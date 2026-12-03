@@ -1,0 +1,308 @@
+{
+  "name": "account-switcher-usage-claude-code",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "preview": true,
+  "publisher": "CristianJucoski",
+  "license": "MIT",
+  "author": {
+    "name": "Cristian Jucoski"
+  },
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#1B1750",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=20"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "account",
+    "switcher",
+    "multiple accounts"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeAccounts.switch",
+        "title": "%command.switch%",
+        "category": "%category%",
+        "icon": "$(account)"
+      },
+      {
+        "command": "claudeAccounts.saveCurrent",
+        "title": "%command.saveCurrent%",
+        "category": "%category%",
+        "icon": "$(save)"
+      },
+      {
+        "command": "claudeAccounts.addAccount",
+        "title": "%command.addAccount%",
+        "category": "%category%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "claudeAccounts.rename",
+        "title": "%command.rename%",
+        "category": "%category%",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "claudeAccounts.remove",
+        "title": "%command.remove%",
+        "category": "%category%",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "claudeAccounts.refresh",
+        "title": "%command.refresh%",
+        "category": "%category%",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "claudeAccounts.showUsageInStatusBar",
+        "title": "%command.showUsageInStatusBar%",
+        "category": "%category%",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "claudeAccounts.hideUsageInStatusBar",
+        "title": "%command.hideUsageInStatusBar%",
+        "category": "%category%",
+        "icon": "$(eye-closed)"
+      },
+      {
+        "command": "claudeAccounts.usageOnLeft",
+        "title": "%command.usageOnLeft%",
+        "category": "%category%",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "claudeAccounts.usageOnRight",
+        "title": "%command.usageOnRight%",
+        "category": "%category%",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "claudeAccounts.showLog",
+        "title": "%command.showLog%",
+        "category": "%category%",
+        "icon": "$(output)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claudeAccounts",
+          "title": "%view.container%",
+          "icon": "resources/accounts.svg"
+        }
+      ]
+    },
+    "views": {
+      "claudeAccounts": [
+        {
+          "id": "claudeAccounts.accounts",
+          "name": "%view.accounts%",
+          "icon": "resources/accounts.svg",
+          "contextualTitle": "%view.container%",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "claudeAccounts.refresh",
+          "when": "view == claudeAccounts.accounts",
+          "group": "navigation@1"
+        },
+        {
+          "command": "claudeAccounts.hideUsageInStatusBar",
+          "when": "view == claudeAccounts.accounts && config.claudeAccounts.showUsageInStatusBar",
+          "group": "5_statusbar@1"
+        },
+        {
+          "command": "claudeAccounts.showUsageInStatusBar",
+          "when": "view == claudeAccounts.accounts && !config.claudeAccounts.showUsageInStatusBar",
+          "group": "5_statusbar@1"
+        },
+        {
+          "command": "claudeAccounts.usageOnRight",
+          "when": "view == claudeAccounts.accounts && config.claudeAccounts.showUsageInStatusBar && config.claudeAccounts.usageStatusBarPosition != 'right'",
+          "group": "5_statusbar@2"
+        },
+        {
+          "command": "claudeAccounts.usageOnLeft",
+          "when": "view == claudeAccounts.accounts && config.claudeAccounts.showUsageInStatusBar && config.claudeAccounts.usageStatusBarPosition == 'right'",
+          "group": "5_statusbar@2"
+        },
+        {
+          "command": "claudeAccounts.showLog",
+          "when": "view == claudeAccounts.accounts",
+          "group": "9_log"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "claudeAccounts.hideUsageInStatusBar",
+          "when": "config.claudeAccounts.showUsageInStatusBar"
+        },
+        {
+          "command": "claudeAccounts.showUsageInStatusBar",
+          "when": "!config.claudeAccounts.showUsageInStatusBar"
+        },
+        {
+          "command": "claudeAccounts.usageOnRight",
+          "when": "config.claudeAccounts.showUsageInStatusBar && config.claudeAccounts.usageStatusBarPosition != 'right'"
+        },
+        {
+          "command": "claudeAccounts.usageOnLeft",
+          "when": "config.claudeAccounts.showUsageInStatusBar && config.claudeAccounts.usageStatusBarPosition == 'right'"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%config.title%",
+      "properties": {
+        "claudeAccounts.configDir": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.configDir%"
+        },
+        "claudeAccounts.claudePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "%config.claudePath%"
+        },
+        "claudeAccounts.verifyIdentityOnline": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.verifyIdentityOnline%"
+        },
+        "claudeAccounts.syncIntervalMinutes": {
+          "type": "number",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 60,
+          "markdownDescription": "%config.syncIntervalMinutes%"
+        },
+        "claudeAccounts.fetchUsage": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.fetchUsage%"
+        },
+        "claudeAccounts.showUsageInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.showUsageInStatusBar%"
+        },
+        "claudeAccounts.usageStatusBarPosition": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "enumDescriptions": [
+            "%config.usageStatusBarPosition.left%",
+            "%config.usageStatusBarPosition.right%"
+          ],
+          "default": "left",
+          "markdownDescription": "%config.usageStatusBarPosition%"
+        },
+        "claudeAccounts.contextWindow": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "200k",
+            "1m"
+          ],
+          "default": "auto",
+          "markdownDescription": "%config.contextWindow%"
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "claudeAccounts.usageWarning",
+        "description": "%color.usageWarning%",
+        "defaults": {
+          "dark": "#E5B93C",
+          "light": "#BF8F00",
+          "highContrast": "#FFD24D",
+          "highContrastLight": "#7A5200"
+        }
+      },
+      {
+        "id": "claudeAccounts.usageCritical",
+        "description": "%color.usageCritical%",
+        "defaults": {
+          "dark": "#F26D6D",
+          "light": "#C62828",
+          "highContrast": "#FF8080",
+          "highContrastLight": "#A31515"
+        }
+      },
+      {
+        "id": "claudeAccounts.activeBadgeBackground",
+        "description": "%color.activeBadgeBackground%",
+        "defaults": {
+          "dark": "#3FB950",
+          "light": "#1A7F37",
+          "highContrast": "#3FB950",
+          "highContrastLight": "#116329"
+        }
+      },
+      {
+        "id": "claudeAccounts.activeBadgeForeground",
+        "description": "%color.activeBadgeForeground%",
+        "defaults": {
+          "dark": "#0D1117",
+          "light": "#FFFFFF",
+          "highContrast": "#000000",
+          "highContrastLight": "#FFFFFF"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test \"out/test/**/*.test.js\"",
+    "check:l10n": "node scripts/check-l10n.mjs",
+    "check": "npm run typecheck && npm run check:l10n && npm test",
+    "package": "npm run check && npm run build -- --production && vsce package --allow-missing-repository",
+    "vscode:prepublish": "npm run build -- --production"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}
