@@ -1,7 +1,7 @@
 # Account Switcher & Usage for Claude Code
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=CristianJucoski.account-switcher-usage-claude-code"><img alt="Release" src="https://img.shields.io/github/package-json/v/JucoskiCristian/account-switcher-usage?label=release&amp;color=C15F3C"></a>
+  <a href="https://github.com/JucoskiCristian/account-switcher-usage/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/JucoskiCristian/account-switcher-usage?label=release&amp;color=C15F3C"></a>
   <a href="https://github.com/JucoskiCristian/account-switcher-usage/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/JucoskiCristian/account-switcher-usage/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="VS Code 1.90+" src="https://img.shields.io/badge/VS%20Code-1.90%2B-0065B8">
   <img alt="Tested on macOS, Linux and Windows" src="https://img.shields.io/badge/tested%20on-macOS%20%7C%20Linux%20%7C%20Windows-444444">
