@@ -2,7 +2,7 @@
   "name": "account-switcher-usage-claude-code",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "preview": true,
   "publisher": "CristianJucoski",
   "license": "MIT",
@@ -11,7 +11,7 @@
   },
   "icon": "resources/icon.png",
   "galleryBanner": {
-    "color": "#1B1750",
+    "color": "#8F4022",
     "theme": "dark"
   },
   "engines": {

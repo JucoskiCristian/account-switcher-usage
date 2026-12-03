@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2 (preview)
+
+- New side bar icon with two people, like the store icon.
+- The panel now uses the background color of dark themes instead of near black.
+- Screenshots in several themes.
+
+## 0.1.1 (preview)
+
+- New orange icon.
+
 ## 0.1.0 (preview)
 
 - Status bar item with the active Claude Code account.

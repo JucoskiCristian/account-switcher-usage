@@ -1,10 +1,19 @@
 # Account Switcher & Usage for Claude Code
 
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=CristianJucoski.account-switcher-usage-claude-code"><img alt="Release" src="https://img.shields.io/github/package-json/v/JucoskiCristian/account-switcher-usage?label=release&amp;color=C15F3C"></a>
+  <a href="https://github.com/JucoskiCristian/account-switcher-usage/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/JucoskiCristian/account-switcher-usage/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <img alt="VS Code 1.90+" src="https://img.shields.io/badge/VS%20Code-1.90%2B-0065B8">
+  <img alt="Tested on macOS, Linux and Windows" src="https://img.shields.io/badge/tested%20on-macOS%20%7C%20Linux%20%7C%20Windows-444444">
+</p>
+
 Keep several Claude Code accounts signed in and switch between them from the VS Code side bar or status bar, without logging in again.
 
 > **Unofficial.** This extension is a community project. It is not made, endorsed or supported by Anthropic. "Claude" is a trademark of Anthropic.
 
 Versão em português: `README.pt-BR.md`
+
+![Accounts panel and status bar in the Dark Modern theme](https://raw.githubusercontent.com/JucoskiCristian/account-switcher-usage/main/docs/screenshots/dark-modern.png)
 
 ## What it does
 
@@ -15,6 +24,26 @@ Versão em português: `README.pt-BR.md`
 - **Add Account** logs in to a new account in an isolated folder, so the account you are using stays signed in.
 - Keeps the saved logins fresh: when Claude Code refreshes a token, the new one is saved.
 - Works on macOS, Windows and Linux, and over Remote SSH / WSL / Dev Containers (it runs where Claude Code runs).
+
+## Themes
+
+The panel and the status bar use the colors of your theme. Names and emails in the pictures are made up.
+
+| Light Modern | Monokai |
+|---|---|
+| ![Accounts panel and status bar in the Light Modern theme](https://raw.githubusercontent.com/JucoskiCristian/account-switcher-usage/main/docs/screenshots/light-modern.png) | ![Accounts panel and status bar in the Monokai theme](https://raw.githubusercontent.com/JucoskiCristian/account-switcher-usage/main/docs/screenshots/monokai.png) |
+
+| Solarized Light | Tomorrow Night Blue |
+|---|---|
+| ![Accounts panel and status bar in the Solarized Light theme](https://raw.githubusercontent.com/JucoskiCristian/account-switcher-usage/main/docs/screenshots/solarized-light.png) | ![Accounts panel and status bar in the Tomorrow Night Blue theme](https://raw.githubusercontent.com/JucoskiCristian/account-switcher-usage/main/docs/screenshots/tomorrow-night-blue.png) |
+
+| Quiet Light | Dark High Contrast |
+|---|---|
+| ![Accounts panel and status bar in the Quiet Light theme](https://raw.githubusercontent.com/JucoskiCristian/account-switcher-usage/main/docs/screenshots/quiet-light.png) | ![Accounts panel and status bar in the Dark High Contrast theme](https://raw.githubusercontent.com/JucoskiCristian/account-switcher-usage/main/docs/screenshots/high-contrast.png) |
+
+| Light High Contrast |
+|---|
+| ![Accounts panel and status bar in the Light High Contrast theme](https://raw.githubusercontent.com/JucoskiCristian/account-switcher-usage/main/docs/screenshots/high-contrast-light.png) |
 
 ## Usage
 
@@ -69,17 +98,6 @@ Details and how to report a vulnerability: `SECURITY.md`, included in the extens
 - `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` or `CLAUDE_CODE_OAUTH_TOKEN` in your environment take priority over any saved login; the extension warns when it sees them.
 
 Use only accounts that belong to you, and follow Anthropic's terms for each account.
-
-## Development
-
-```sh
-npm install
-npm run check     # type-check, translations, unit tests
-npm run build     # bundle to dist/
-npm run package   # build a .vsix
-```
-
-Press F5 in VS Code to launch an Extension Development Host. Manual test plan: `docs/TESTING.md`.
 
 ## License
 

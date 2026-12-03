@@ -1,5 +1,12 @@
 # Account Switcher & Usage for Claude Code
 
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=CristianJucoski.account-switcher-usage-claude-code"><img alt="Versão" src="https://img.shields.io/github/package-json/v/JucoskiCristian/account-switcher-usage?label=release&amp;color=C15F3C"></a>
+  <a href="https://github.com/JucoskiCristian/account-switcher-usage/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/JucoskiCristian/account-switcher-usage/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <img alt="VS Code 1.90+" src="https://img.shields.io/badge/VS%20Code-1.90%2B-0065B8">
+  <img alt="Testado no macOS, Linux e Windows" src="https://img.shields.io/badge/testado%20em-macOS%20%7C%20Linux%20%7C%20Windows-444444">
+</p>
+
 Mantenha várias contas do Claude Code logadas e troque entre elas pela barra lateral ou pela barra de status do VS Code, sem fazer login de novo.
 
 > **Não oficial.** Esta extensão é um projeto da comunidade. Não é feita, endossada nem suportada pela Anthropic. "Claude" é marca registrada da Anthropic.

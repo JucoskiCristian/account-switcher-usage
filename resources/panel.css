@@ -1,6 +1,4 @@
-/* Follow VS Code's theme, not the system's: a mismatch paints the panel black or white. */
-html:has(body.vscode-dark), html:has(body.vscode-high-contrast) { color-scheme: dark; }
-html:has(body.vscode-light), html:has(body.vscode-high-contrast-light) { color-scheme: light; }
+/* No color-scheme here: one that differs from VS Code's own frame makes the browser paint an opaque background. */
 html, body { background: transparent; }
 * { box-sizing: border-box; }
 body { margin: 0; padding: 8px 0 16px; color: var(--vscode-foreground); font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); line-height: 1.4; }
