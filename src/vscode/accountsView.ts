@@ -54,6 +54,10 @@ export class AccountsView implements vscode.WebviewViewProvider, vscode.Disposab
     return this.view?.visible ? this.expandedIds : [];
   }
 
+  get visible(): boolean {
+    return this.view?.visible ?? false;
+  }
+
   update(model: PanelModel): void {
     this.model = model;
     this.post();

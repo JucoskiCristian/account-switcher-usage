@@ -29,7 +29,7 @@ SecretStorage is not part of Settings Sync, so saved logins never leave the mach
 - Child processes are started without a shell, with arguments as a list. On macOS, tokens reach `/usr/bin/security` through stdin. Only entries larger than ~2 KB fall back to command-line arguments, the same fallback Claude Code uses; they are then briefly visible to processes of the same user.
 - The only network requests go to `https://api.anthropic.com`, with redirects refused:
   - `GET /api/oauth/profile` with the token being checked. Disable with `claudeAccounts.verifyIdentityOnline: false`.
-  - `GET /api/oauth/usage` with the token of the account whose usage is shown: when you open it in the panel, press Refresh, or the active account has no reading yet. At most once per 5 minutes per account and window. Expired tokens are not sent, and tokens are never renewed. Disable with `claudeAccounts.fetchUsage: false`.
+  - `GET /api/oauth/usage` with the token of the account whose usage is shown: for the active account while the VS Code window is focused (and the usage is shown), when you open an account in the panel, or press Refresh. At most once per 5 minutes per account and window. Expired tokens are not sent, and tokens are never renewed. Disable with `claudeAccounts.fetchUsage: false`.
 - The side bar panel is a web page with a Content Security Policy that only allows the extension's own script and style. It never receives tokens, and text is inserted as text, never as HTML.
 - Transcripts in `<config folder>/projects` are read, locally, only to get the token counts and model of the last reply.
 - No telemetry. No runtime dependencies: everything shipped is in this repository.

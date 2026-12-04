@@ -27,6 +27,8 @@ const IGNORED_UNSAVED_KEY = 'claudeAccounts.ignoredUnsaved';
 const USAGE_KEY = 'claudeAccounts.usage';
 const CONTEXT_POLL_MS = 10_000;
 const CLOCK_MS = 30_000;
+/** Spaces out automatic usage requests even when reading the login keeps failing. */
+const AUTO_USAGE_RETRY_MS = 60_000;
 const LOGIN_TIMEOUT_MS = 15 * 60_000;
 const ENV_OVERRIDES = ['CLAUDE_CODE_OAUTH_TOKEN', 'ANTHROPIC_AUTH_TOKEN', 'ANTHROPIC_API_KEY'];
 
@@ -51,6 +53,7 @@ export class Controller implements vscode.Disposable {
   private readonly disposables: vscode.Disposable[] = [];
   private switcher!: AccountSwitcher;
   private watched: string[] = [];
+  private autoUsageAfter = 0;
   private refreshTimer: NodeJS.Timeout | undefined;
   private syncInterval: NodeJS.Timeout | undefined;
   private syncRetry: NodeJS.Timeout | undefined;
@@ -99,6 +102,7 @@ export class Controller implements vscode.Disposable {
           this.scheduleRefresh();
           void this.runSync();
           void this.refreshContext();
+          this.keepActiveUsageFresh();
         }
       }),
       // Another window saved, switched or removed an account.
@@ -115,7 +119,10 @@ export class Controller implements vscode.Disposable {
       }
     }, CONTEXT_POLL_MS);
     // Ages and reset times move on even when nothing else changes.
-    this.clock = setInterval(() => this.render(), CLOCK_MS);
+    this.clock = setInterval(() => {
+      this.render();
+      this.keepActiveUsageFresh();
+    }, CLOCK_MS);
     void cleanupStaleLogins(this.loginsDir, this.host, execFile, 60 * 60_000).then((n) => {
       if (n > 0) {
         this.log.info(`Removed ${n} unfinished login folder(s)`);
@@ -303,6 +310,26 @@ export class Controller implements vscode.Disposable {
       this.log.warn(`Usage refresh failed: ${String(err)}`);
     } finally {
       this.render();
+    }
+  }
+
+  /**
+   * Claude Code only updates its usage cache when it asks the server itself (for example on `/usage`),
+   * so without this the status bar would keep an old reading. Only the focused window asks, and
+   * `due` keeps it to once per interval, counting readings Claude Code made.
+   */
+  private keepActiveUsageFresh(): void {
+    if (!this.usageFetcher || !vscode.window.state.focused) {
+      return;
+    }
+    if (!this.settings().showUsageInStatusBar && !this.accountsView.visible) {
+      return;
+    }
+    const active = this.activeId();
+    const now = Date.now();
+    if (active !== undefined && now >= this.autoUsageAfter && this.usage.due(active)) {
+      this.autoUsageAfter = now + AUTO_USAGE_RETRY_MS;
+      void this.refreshUsage(active);
     }
   }
 

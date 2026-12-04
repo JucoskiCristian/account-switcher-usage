@@ -70,7 +70,7 @@ After switching, restart Claude Code sessions that were already open so they pic
 | Setting | Default | |
 |---|---|---|
 | `claudeAccounts.verifyIdentityOnline` | `true` | Before saving tokens, ask `api.anthropic.com` whose they are. Turn this and `fetchUsage` off for zero network access. |
-| `claudeAccounts.fetchUsage` | `true` | Ask `api.anthropic.com` for an account's usage when you open it, press Refresh, or after a switch. At most every 5 minutes per account. |
+| `claudeAccounts.fetchUsage` | `true` | Ask `api.anthropic.com` for an account's usage: the active one while the window is focused, and any account when you open it, press Refresh, or after a switch. At most every 5 minutes per account. |
 | `claudeAccounts.showUsageInStatusBar` | `true` | Show usage and context in the status bar. Also in the panel's **⋯** menu. |
 | `claudeAccounts.usageStatusBarPosition` | `left` | Side of the status bar for the usage: `left` or `right`. Also in the panel's **⋯** menu. |
 | `claudeAccounts.contextWindow` | `auto` | Context window size: `auto`, `200k` or `1m`. |

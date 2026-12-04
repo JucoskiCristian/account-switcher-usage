@@ -22,7 +22,7 @@
   "config.syncIntervalMinutes": "A cada quantos minutos salvar os tokens renovados da conta ativa. `0` salva só ao trocar de conta e quando a janela ganha foco.",
   "color.usageWarning": "Barra de uso com 60% ou mais.",
   "color.usageCritical": "Barra de uso com 80% ou mais.",
-  "config.fetchUsage": "Pergunta ao `api.anthropic.com` quanto dos limites uma conta já usou, com o login salvo dela (a mesma requisição do `/usage` do Claude Code). Acontece ao abrir uma conta no painel, ao clicar em Atualizar ou depois de uma troca; no máximo a cada 5 minutos por conta. Desligado, mostra só o que o Claude Code já leu.",
+  "config.fetchUsage": "Pergunta ao `api.anthropic.com` quanto dos limites uma conta já usou, com o login salvo dela (a mesma requisição do `/usage` do Claude Code). Acontece para a conta ativa enquanto a janela do VS Code está em foco, ao abrir uma conta no painel, ao clicar em Atualizar ou depois de uma troca; no máximo a cada 5 minutos por conta. Desligado, mostra só o que o Claude Code já leu.",
   "config.showUsageInStatusBar": "Mostra na barra de status o uso da conta ativa e do contexto.",
   "config.usageStatusBarPosition": "Lado da barra de status onde fica o uso da conta ativa e do contexto.",
   "config.usageStatusBarPosition.left": "Lado esquerdo.",

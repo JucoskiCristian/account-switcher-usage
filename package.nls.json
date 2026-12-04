@@ -22,7 +22,7 @@
   "config.syncIntervalMinutes": "How often to save the active account's refreshed tokens, in minutes. `0` saves only when switching and when the window gains focus.",
   "color.usageWarning": "Usage bar at 60% or more.",
   "color.usageCritical": "Usage bar at 80% or more.",
-  "config.fetchUsage": "Ask `api.anthropic.com` how much of its limits an account has used, with that account's saved login (the request behind Claude Code's `/usage`). Happens when you open an account in the panel, press Refresh, or after a switch; at most every 5 minutes per account. When off, only readings Claude Code already made are shown.",
+  "config.fetchUsage": "Ask `api.anthropic.com` how much of its limits an account has used, with that account's saved login (the request behind Claude Code's `/usage`). Happens for the active account while the VS Code window is focused, when you open an account in the panel, press Refresh, or after a switch; at most every 5 minutes per account. When off, only readings Claude Code already made are shown.",
   "config.showUsageInStatusBar": "Show usage of the active account and of the context in the status bar.",
   "config.usageStatusBarPosition": "Side of the status bar for the usage of the active account and of the context.",
   "config.usageStatusBarPosition.left": "Left side.",

@@ -41,5 +41,6 @@ Use a fresh VS Code profile (`code --profile cas-test`) and keep the **Claude Ac
 - [ ] The active account is always open in the panel; its numbers match `/usage` in Claude Code.
 - [ ] Opening another account shows its limits; reopening it within 5 minutes makes no new request.
 - [ ] With an expired saved login, or offline, the last reading and its age are shown and switching still works.
+- [ ] Leave the window focused without running `/usage`: within about 5 minutes of the last reading the status bar updates on its own. An unfocused window makes no request.
 - [ ] `claudeAccounts.fetchUsage: false`: only readings Claude Code made are shown.
 - [ ] Panel and status bar are readable in a light, a dark and a high contrast theme, and the panel works with the keyboard.

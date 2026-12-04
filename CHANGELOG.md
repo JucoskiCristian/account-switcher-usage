@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 (preview)
+
+- The usage in the status bar now updates on its own, at most every 5 minutes while the window is focused. Before, it waited for `/usage` in Claude Code.
+
 ## 0.1.2 (preview)
 
 - New side bar icon with two people, like the store icon.
